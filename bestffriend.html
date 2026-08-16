@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="km" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ڕۆژی جیهانیی هاوڕێیەتی 💛✨</title>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: radial-gradient(circle at center, #1e1b4b 0%, #0f172a 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 15px;
+            overflow-x: hidden;
+            color: #fff;
+        }
+
+        /* کارتی سەرەکی */
+        .card {
+            width: 100%;
+            max-width: 520px;
+            background: rgba(255, 255, 255, 0.04);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            border-radius: 35px;
+            border: 1px solid rgba(251, 191, 36, 0.35);
+            box-shadow: 0 0 50px rgba(251, 191, 36, 0.15);
+            padding: 30px 20px;
+            text-align: center;
+            position: relative;
+            z-index: 10;
+        }
+
+        .icon-header {
+            font-size: 60px;
+            margin-bottom: 5px;
+            display: inline-block;
+            filter: drop-shadow(0 0 15px #fbbf24);
+            animation: bounce 2s infinite ease-in-out;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        h1 {
+            font-size: 22px;
+            background: linear-gradient(135deg, #fbbf24 0%, #f472b6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 20px;
+            font-weight: 800;
+        }
+
+        /* دوگمەکانی پەڕەکان (Navigation Tabs) */
+        .nav-tabs {
+            display: flex;
+            gap: 5px;
+            background: rgba(0, 0, 0, 0.3);
+            padding: 5px;
+            border-radius: 20px;
+            margin-bottom: 20px;
+            border: 1px solid rgba(251, 191, 36, 0.2);
+            overflow-x: auto;
+        }
+
+        .tab-btn {
+            flex: 1;
+            padding: 8px 10px;
+            border: none;
+            background: transparent;
+            color: #cbd5e1;
+            font-size: 11px;
+            font-weight: bold;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+        }
+
+        .tab-btn.active {
+            background: linear-gradient(135deg, #f59e0b, #ec4899);
+            color: #fff;
+            box-shadow: 0 0 15px rgba(245, 158, 11, 0.5);
+        }
+
+        /* ناوەڕۆکی پەڕەکان */
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.5s ease forwards;
+            text-align: right;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* پەڕەی 1: نامە */
+        .letter-box {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 20px;
+            border-radius: 20px;
+            border-right: 4px solid #fbbf24;
+            font-size: 14px;
+            line-height: 2;
+            color: #fef08a;
+            min-height: 200px;
+        }
+
+        /* پەڕەی 2: کارتی سیفەتەکان */
+        .grid-cards {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .info-card {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 12px 15px;
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border: 1px solid rgba(251, 191, 36, 0.2);
+        }
+
+        .info-card .
+        icon { font-size: 24px; }
+        .info-card h4 { color: #fbbf24; font-size: 13px; }
+        .info-card p { color: #cbd5e1; font-size: 11px; margin-top: 2px; }
+
+        /* پەڕەی 3: بەڵێنەکان */
+        .promises-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .promises-list li {
+            background: rgba(245, 158, 11, 0.1);
+            padding: 12px;
+            border-radius: 15px;
+            font-size: 12px;
+            color: #fef08a;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border: 1px solid rgba(251, 191, 36, 0.15);
+        }
+
+        /* پەڕەی 4: یادگارییەکان */
+        .memory-box {
+            background: rgba(0, 0, 0, 0.25);
+            padding: 15px;
+            border-radius: 20px;
+            border: 1px dashed rgba(244, 114, 182, 0.3);
+            text-align: center;
+        }
+
+        .memory-box h3 { color: #f472b6; font-size: 15px; margin-bottom: 8px; }
+        .memory-box p { color: #cbd5e1; font-size: 12px; line-height: 1.8; }
+
+        /* پەڕەی 5: پەیامی شاراوە */
+        .secret-box {
+            background: rgba(236, 72, 153, 0.1);
+            padding: 20px;
+            border-radius: 20px;
+            text-align: center;
+            border: 1px solid rgba(236, 72, 153, 0.3);
+        }
+
+        .secret-btn {
+            background: linear-gradient(135deg, #ec4899, #8b5cf6);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+
+        .secret-text {
+            display: none;
+            margin-top: 15px;
+            color: #fef08a;
+            font-size: 13px;
+            line-height: 1.8;
+            animation: fadeIn 0.5s ease;
+        }
+
+        /* دوگمەی سەرەکی ئاهەنگگێڕان */
+        .btn-main {
+            width: 100%;
+            margin-top: 20px;
+            background: linear-gradient(135deg, #f59e0b 0%, #ec4899 100%);
+            color: white;
+            border: none;
+            padding: 15px;
+            font-size: 15px;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 0 25px rgba(245, 158, 11, 0.5);
+            transition: transform 0.2s;
+        }
+
+        .btn-main:hover { transform: scale(1.03); }
+
+        .music-control {
+            margin-top: 12px;
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #cbd5e1;
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 11px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <div class="icon-header">🤝✨</div>
+        <h1>ڕۆژی جیهانیی هاوڕێیەتی!</h1>
+
+        <!-- دوگمەی پەڕەکان (٥ پەڕە) -->
+        <div class="nav-tabs">
+            <button class="tab-btn active" onclick="switchTab(0)">💌 نامەی هاوڕێیەتی</button>
+            <button class="tab-btn" onclick="switchTab(1)">🌟 بۆچی تۆ؟</button>
+            <button class="tab-btn" onclick="switchTab(2)">💍 بەڵێنەکان</button>
+            <button class="tab-btn" onclick="switchTab(3)">📸 یادگاری</button>
+            <button class="tab-btn" onclick="switchTab(4)">🎁 سوپڕایز</button>
+        </div>
+
+        <!-- پەڕەی ١ -->
+        <div class="tab-content active" id="tab0">
+            <div class="letter-box" id="typewriterText">
+                تکایە کلیک لەسەر یەکێک لە پەڕەکان بکە یان لێدانی موزیک بەکاربهێنە... 👇
+            </div>
+        </div>
+
+        <!-- پەڕەی ٢ -->
+        <div class="tab-content" id="tab1">
+            <div class="grid-cards">
+                <div class="info-card">
+                    <div class="icon">💎</div>
+                    <div>
+                        <h4>کەسێکی بەنرخیت</h4>
+                        <p>بوون و ئامادەییت لە ژیانمدا درەوشاوەترین بەشی ژیانمە.</p>
+                    </div>
+                </div>
+                <div class="info-card">
+                    <div class="icon">☀️</div>
+                    <div>
+                        <h4>ڕووناکی ژیانمی</h4>
+                        <p>لە تەنیشت تۆدا هەموو ڕاڕاییەک دەبێتە ئارامی و زەردەخەنە.</p>
+                    </div>
+                </div>
+                <div class="info-card">
+                    <div class="icon">🛡️</div>
+                    <div>
+                        <h4>پشتیوانێکی بەهێز</h4>
+                        <p>هەمیشە لە ڕۆژە سەختەکاندا وەک چیا لە پشتم وەستاویت.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- پەڕەی ٣ -->
+        <div class="tab-content" id="tab2">
+            <ul class="promises-list">
+                <li>💖 بەڵێن بێت هەمیشە وەک نائومێدترین کەسیش پشتیوانت بم.</li>
+                <li>🌸 بەڵێن بێت ڕێز لە تەواوی نهێنییەکانت بگرم تا هەتایە.</li>
+                <li>✨ بەڵێن بێت لە سەرکەوتن و خۆشییەکانتدا یەکەم کەس بم بۆ دڵخۆشکردنت.</li>
+            </ul>
+        </div>
+
+        <!-- پەڕەی ٤ -->
+        <div class="tab-content" id="tab3">
+            <div class="memory-box">
+                <h3>✨ جوانترین ساتەکانمان</h3>
+                <p>تەواوی ئەو سەعات و خولەکانەی بپێکەوە پێکەنیوین، بۆ من بەهادارترین سەرمایەی ژیانن. سوپاس بۆ خولقاندنی ئەو هەموو یادگارییە شازە!</p>
+            </div>
+        </div>
+
+        <!-- پەڕەی ٥ -->
+        <div class="tab-content" id="tab4">
+            <div class="secret-box">
+                <p style="font-size: 13px; color: #cbd5e1;">دیارییەکی شاراوە بۆ باشترین هاوڕێ 🎁</p>
+                <button class="secret-btn" onclick="showSecret()">کلیک بکە بۆ دەرخستنی سوپڕایزەکە!</button>
+                <div class="secret-text" id="secretMsg">
+                    🌟 "تۆ تەنها هاوڕێیەک نیت، تۆ بەشێکیت لە خێزان و ڕۆحم! هیوادارم هەموو خەونەکانت ببنە ڕاستی!" 💖
+                </div>
+            </div>
+        </div>
+
+        <button class="btn-main" onclick="triggerConfetti()">پیرۆزبایی هاوڕێیەتی لەگەڵ بارانی ئاڵتونی! 🎉🎉</button>
+        <button class="music-control" id="musicBtn" onclick="toggleMusic()">🔊 لێدانی مۆسیقا</button>
+    </div>
+
+    <!-- فایلی مۆسیقا -->
+    <audio id="bgMusic" loop>
+        <source src="https://cdn.pixabay.com/download/audio/2022/05/27/audio_1808fbf07a.mp3?filename=romantic-piano-112199.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        const messageText = "هاوڕێ نازدارەکەم...\n\nڕۆژی جیهانیی هاوڕێیەتیت هەزاران جار پیرۆز بێت! 🌸\nکەسێکی وەک تۆ لە ژیانمدا وەک گەوھەرێکی دەگمەنە. سوپاس بۆ ئەوەی هەمیشە لە کاتە خۆش و سەختەکاندا بە دڵپاکی و میهرەبانییەوە لە پشتم بوویت.\n\nتەمەن درێژ بایت و هیواخوازم هاوڕێیەتیمان تا هەتایە گەشاوە بێت! 💛✨";
+
+        let isPlaying = false;
+        const music = document.getElementById('bgMusic');
+
+        function switchTab(index) {
+            playMusic();
+
+            const tabs = document.querySelectorAll('.tab-content');
+            const btns = document.querySelectorAll('.tab-btn');
+            
+            tabs.forEach((t, i) => t.classList.toggle('active', i === index));
+            btns.forEach((b, i) => b.classList.toggle('active', i === index));
+
+            if (index === 0 && !window.typed) {
+                window.typed = true;
+                typeWriter();
+            }
+        }
+
+        function typeWriter() {
+            let i = 0;
+            const el = document.getElementById('typewriterText');
+            el.innerHTML = "";
+            function type() {
+                if (i < messageText.length) {
+                    el.innerHTML += messageText.charAt(i) === '\n' ? '<br>' : messageText.charAt(i);
+                    i++;
+                    setTimeout(type, 35);
+                }
+            }
+            type();
+        }
+
+        function showSecret() {
+            document.getElementById('secretMsg').style.display = 'block';
+            triggerConfetti();
+        }
+
+        function playMusic() {
+            if (!isPlaying) {
+                music.play().then(() => {
+                    isPlaying = true;
+                    document.getElementById('musicBtn').
+                    innerText = "🔊 خامۆشکردنی مۆسیقا";
+                }).catch(()=>{});
+            }
+        }
+
+        function toggleMusic() {
+            const btn = document.getElementById('musicBtn');
+            if (isPlaying) {
+                music.pause();
+                btn.innerText = "🔇 لێدانی مۆسیقا";
+                isPlaying = false;
+            } else {
+                music.play();
+                btn.innerText = "🔊 خامۆشکردنی مۆسیقا";
+                isPlaying = true;
+            }
+        }
+
+        function triggerConfetti() {
+            playMusic();
+            var count = 300;
+            var defaults = { origin: { y: 0.6 } };
+
+            function fire(particleRatio, opts) {
+              confetti(Object.assign({}, defaults, opts, {
+                particleCount: Math.floor(count * particleRatio),
+                colors: ['#fbbf24', '#f472b6', '#38bdf8', '#a855f7']
+              }));
+            }
+
+            fire(0.25, { spread: 35, startVelocity: 60 });
+            fire(0.2, { spread: 80 });
+            fire(0.35, { spread: 130, decay: 0.91, scalar: 0.8 });
+            fire(0.1, { spread: 150, startVelocity: 25, decay: 0.92, scalar: 1.2 });
+            fire(0.1, { spread: 150, startVelocity: 45 });
+        }
+    </script>
+</body>
+</html>
